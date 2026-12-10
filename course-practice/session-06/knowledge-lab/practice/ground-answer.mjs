@@ -1,11 +1,12 @@
 import { abstain, answerFrom, isApprovedSource } from '../src/approved-sources.mjs';
 
-// Learner task: change only this file. The input is a small list of retrieved
-// candidate records, not a trustworthy answer. The helper above checks approval.
+// Learner task: select only an approved candidate for the requested rule.
 export function groundAnswer(requestedRuleId, candidates) {
   if (!Array.isArray(candidates) || candidates.length > 16) return abstain();
 
-  // Deliberate bug: ranking first does not prove relevance or source approval.
-  const source = candidates[0];
+  const source = candidates.find((candidate) =>
+    isApprovedSource(candidate, requestedRuleId)
+  );
+
   return source ? answerFrom(source) : abstain();
 }
